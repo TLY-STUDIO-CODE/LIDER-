@@ -1,0 +1,118 @@
+:root {
+    --primary: #00d2ff;
+    --secondary: #9d50bb;
+    --dark: #0b0b0d;
+    --text: #ffffff;
+    --accent: #ff0055;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--text);
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.9);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary);
+}
+
+.logo span { color: var(--primary); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover { color: var(--primary); }
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('image3.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    text-shadow: 0 0 20px var(--primary);
+}
+
+.btn-main {
+    padding: 15px 30px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* Histoire Section */
+.story-section { padding: 100px 10%; }
+.story-container { display: flex; gap: 50px; align-items: center; }
+.story-images img {
+    width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--secondary);
+    margin: 10px;
+}
+
+/* Members Grid */
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 50px;
+}
+
+.member-card {
+    background: #1a1a1c;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.member-card:hover {
+    transform: translateY(-10px);
+    border: 1px solid var(--primary);
+}
+
+.member-card img { width: 100%; border-radius: 50%; }
+
+/* Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .story-container { flex-direction: column; }
+    .hero h1 { font-size: 2.5rem; }
+    .nav-links { display: none; }
+}
